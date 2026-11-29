@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f8fa;
+  --foreground: #172033;
+  --surface: #ffffff;
+  --surface-muted: #f1f3f6;
+  --border: #e5e7eb;
+  --muted: #667085;
+  --primary: #5965f2;
+  --primary-strong: #4652dc;
+  --sidebar: #151d2e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #10141d;
+  --foreground: #edf0f6;
+  --surface: #171c27;
+  --surface-muted: #202634;
+  --border: #2b3342;
+  --muted: #9ba5b7;
+  --sidebar: #0c1018;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  outline-offset: 3px;
+}
+
+button,
+a {
+  transition-property: color, background-color, border-color, opacity, transform,
+    box-shadow;
+  transition-duration: 160ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
 }
