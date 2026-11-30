@@ -4,7 +4,15 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
-  const next = url.searchParams.get("next") ?? "/dashboard";
+  const requestedNext = url.searchParams.get("next") ?? "/dashboard";
+  const next =
+    requestedNext === "/dashboard" ||
+    requestedNext === "/dashboard/applications" ||
+    requestedNext === "/dashboard/applications/new" ||
+    requestedNext === "/auth/reset-password" ||
+    requestedNext.startsWith("/dashboard/")
+      ? requestedNext
+      : "/dashboard";
   const authError = url.searchParams.get("error");
   const authErrorDescription = url.searchParams.get("error_description");
 

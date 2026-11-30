@@ -250,7 +250,7 @@ begin
       old.status,
       new.status
     );
-  end;
+  end if;
   return new;
 end;
 $$;

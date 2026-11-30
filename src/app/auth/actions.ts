@@ -15,6 +15,26 @@ export type AuthState = {
   fieldErrors?: Record<string, string[]>;
 };
 
+const allowedPostLoginPaths = new Set([
+  "/dashboard",
+  "/dashboard/applications",
+  "/dashboard/board",
+  "/dashboard/calendar",
+  "/dashboard/companies",
+  "/dashboard/interviews",
+  "/dashboard/analytics",
+  "/dashboard/resumes",
+  "/dashboard/tasks",
+  "/dashboard/settings",
+]);
+
+function safePostLoginPath(value: FormDataEntryValue | null) {
+  const path = value?.toString() || "/dashboard";
+  if (allowedPostLoginPaths.has(path)) return path;
+  if (path === "/dashboard/applications/new") return path;
+  return "/dashboard";
+}
+
 export async function loginAction(
   _previous: AuthState,
   formData: FormData,
@@ -31,7 +51,7 @@ export async function loginAction(
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return { error: error.message };
 
-  redirect(formData.get("next")?.toString() || "/dashboard");
+  redirect(safePostLoginPath(formData.get("next")));
 }
 
 export async function signupAction(

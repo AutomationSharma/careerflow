@@ -37,7 +37,15 @@ const navItems = [
   { label: "Tasks", href: "/dashboard/tasks", icon: ListTodo },
 ];
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({
+  children,
+  userName,
+  userEmail,
+}: {
+  children: React.ReactNode;
+  userName: string;
+  userEmail?: string;
+}) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -124,11 +132,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className={collapsed ? "lg:hidden" : ""}>Settings</span>
           </Link>
           <div className={`mt-2 flex items-center ${collapsed ? "lg:justify-center" : "px-1"}`}>
-            <div className="grid size-9 shrink-0 place-items-center rounded-full bg-[#d79a72] text-xs font-bold">AS</div>
+            <div className="grid size-9 shrink-0 place-items-center rounded-full bg-[#d79a72] text-xs font-bold">
+              {userName
+                .split(" ")
+                .map((part) => part[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase()}
+            </div>
             {!collapsed && (
               <div className="ml-2.5 min-w-0">
-                <p className="truncate text-xs font-semibold">Alex Smith</p>
-                <p className="truncate text-[10px] text-white/45">alex@example.com</p>
+                <p className="truncate text-xs font-semibold">{userName}</p>
+                <p className="truncate text-[10px] text-white/45">{userEmail}</p>
               </div>
             )}
           </div>
