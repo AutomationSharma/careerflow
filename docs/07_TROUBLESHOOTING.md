@@ -74,6 +74,20 @@ https://YOUR-PRODUCTION-DOMAIN/auth/callback
 
 Also confirm callback links use the deployed origin.
 
+## “PKCE code verifier not found in storage”
+
+This occurs when a confirmation link is opened in a different browser or an
+email app's embedded browser that does not share the signup browser's cookies.
+
+After `/auth/confirm` is deployed:
+
+1. In Supabase, update the Confirm signup and Reset password email templates as
+   shown in [Authentication URL setup](./03_AUTHENTICATION_URLS.md).
+2. Ensure `https://YOUR-PRODUCTION-DOMAIN/auth/confirm` is in the allowed
+   redirect URLs.
+3. Use a newly sent confirmation or reset email. Existing links keep their old
+   format and may expire or already be consumed.
+
 ## Vercel build succeeds but login fails
 
 Check Vercel:

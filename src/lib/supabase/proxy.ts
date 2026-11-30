@@ -40,7 +40,10 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (claims && isAuthRoute) {
+  const isPasswordResetRoute =
+    request.nextUrl.pathname === "/auth/reset-password";
+
+  if (claims && isAuthRoute && !isPasswordResetRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     url.search = "";
