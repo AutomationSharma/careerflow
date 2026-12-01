@@ -92,8 +92,8 @@ begin
      and not exists (
        select 1
        from public.job_applications application
-       where application.id = public.assert_application_owner.application_id
-         and application.user_id = public.assert_application_owner.owner_id
+       where application.id = $1
+         and application.user_id = $2
      ) then
     raise exception 'application does not belong to user';
   end if;
@@ -114,8 +114,8 @@ begin
      and not exists (
        select 1
        from public.companies company
-       where company.id = public.assert_company_owner.company_id
-         and company.user_id = public.assert_company_owner.owner_id
+       where company.id = $1
+         and company.user_id = $2
      ) then
     raise exception 'company does not belong to user';
   end if;
@@ -136,8 +136,8 @@ begin
      and not exists (
        select 1
        from public.resumes resume
-       where resume.id = public.assert_resume_owner.resume_id
-         and resume.user_id = public.assert_resume_owner.owner_id
+       where resume.id = $1
+         and resume.user_id = $2
          and resume.deleted_at is null
      ) then
     raise exception 'resume does not belong to user';

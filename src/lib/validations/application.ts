@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const applicationSchema = z.object({
+  companyId: z.string().uuid().optional().or(z.literal("")),
   companyName: z.string().trim().min(1, "Company name is required").max(160),
   jobTitle: z.string().trim().min(1, "Job title is required").max(160),
   postingUrl: z

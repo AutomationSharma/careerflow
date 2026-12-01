@@ -115,6 +115,15 @@ order by cls.relname;
 
 The profile trigger can also be verified later after a test signup.
 
+## 2.7 Grant authenticated access for the Data API
+
+The database tables use RLS to restrict each signed-in user to their own
+records. The Data API also requires table privileges; if the application shows
+`permission denied`, run
+[`supabase/sql/grant_authenticated_workflows.sql`](../supabase/sql/grant_authenticated_workflows.sql)
+once in the SQL Editor. It grants the authenticated role only and does not
+grant access to `anon` or disable RLS.
+
 *** Add File: /Users/amar_sharma/careerflow/docs/03_AUTHENTICATION_URLS.md
 # 3. Configure Supabase Authentication URLs
 

@@ -15,6 +15,7 @@ export async function createApplication(
   formData: FormData,
 ): Promise<ApplicationState> {
   const parsed = applicationSchema.safeParse({
+    companyId: formData.get("companyId") || "",
     companyName: formData.get("companyName"),
     jobTitle: formData.get("jobTitle"),
     postingUrl: formData.get("postingUrl") || "",
@@ -39,6 +40,26 @@ export async function createApplication(
   } = await supabase.auth.getUser();
   if (!user) redirect("/auth/login");
 
+  let linkedCompany: { id: string; name: string } | null = null;
+  if (parsed.data.companyId) {
+    const { data, error } = await supabase
+      .from("companies")
+      .select("id, name")
+      .eq("id", parsed.data.companyId)
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (error) {
+      console.error("Failed to verify linked company:", error.message);
+      return { error: "Could not verify the selected company. Please try again." };
+    }
+    if (!data) {
+      return {
+        fieldErrors: { companyId: ["Select a company from your own company list"] },
+      };
+    }
+    linkedCompany = data;
+  }
+
   const salaryMin = parsed.data.salaryMin
     ? Number(parsed.data.salaryMin)
     : null;
@@ -60,7 +81,8 @@ export async function createApplication(
 
   const { error } = await supabase.from("job_applications").insert({
     user_id: user.id,
-    company_name: parsed.data.companyName,
+    company_id: linkedCompany?.id ?? null,
+    company_name: linkedCompany?.name ?? parsed.data.companyName,
     job_title: parsed.data.jobTitle,
     posting_url: parsed.data.postingUrl || null,
     location: parsed.data.location || null,
