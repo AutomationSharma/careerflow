@@ -64,7 +64,7 @@ export default async function SettingsPage({
           {params.error === "save" ? "We couldn’t update your profile." : "Check the profile fields and try again."}
         </p>
       )}
-      <form action={updateProfile} className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+      <form action={updateProfile} className="mt-6 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
         <div className="grid gap-5 sm:grid-cols-2">
           <ProfileField label="Full name" name="fullName" defaultValue={profile?.full_name ?? ""} />
           <ProfileField label="Location" name="location" defaultValue={profile?.location ?? ""} placeholder="City, country" />
@@ -73,7 +73,7 @@ export default async function SettingsPage({
           <ProfileField label="Professional headline" name="headline" defaultValue={profile?.headline ?? ""} placeholder="Product Designer" />
         </div>
         <div className="mt-6 border-t border-[var(--border)] pt-5">
-          <button type="submit" className="h-10 rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--primary-strong)]">
+          <button type="submit" className="h-10 rounded-[var(--radius-md)] bg-[var(--primary)] px-4 text-sm font-semibold text-white shadow-[0_8px_18px_rgba(91,97,230,.18)] hover:bg-[var(--primary-strong)]">
             Save changes
           </button>
         </div>

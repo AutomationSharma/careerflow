@@ -170,8 +170,8 @@ function BoardColumn({
       aria-label={`${column.label} applications`}
       className={`w-[280px] shrink-0 rounded-xl border p-3 transition-colors ${
         isOver
-          ? "border-[var(--primary)] bg-[var(--primary)]/5"
-          : "border-[var(--border)] bg-[var(--surface-muted)]/55"
+          ? "border-[var(--primary)] bg-[var(--primary)]/5 shadow-[0_0_0_3px_rgba(91,97,230,.08)]"
+          : "border-[var(--border)] bg-[var(--surface-muted)]/75"
       }`}
     >
       <header className="mb-3 flex items-center justify-between px-1">
@@ -225,7 +225,7 @@ function ApplicationCard({
           ? `translate3d(${transform.x}px, ${transform.y}px, 0)`
           : undefined,
       }}
-      className={`rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm transition-shadow ${
+      className={`rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-sm)] transition-shadow ${
         isDragging ? "z-10 opacity-60 shadow-lg" : "hover:shadow-md"
       }`}
     >

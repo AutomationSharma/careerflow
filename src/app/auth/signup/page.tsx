@@ -21,7 +21,7 @@ export default function SignupPage() {
         <Field label="Email" name="email" type="email" autoComplete="email" errors={state.fieldErrors?.email} />
         <Field label="Password" name="password" type="password" autoComplete="new-password" errors={state.fieldErrors?.password} />
         <Field label="Confirm password" name="confirmPassword" type="password" autoComplete="new-password" errors={state.fieldErrors?.confirmPassword} />
-        <button disabled={pending} className="h-11 w-full rounded-lg bg-[var(--primary)] text-sm font-semibold text-white hover:bg-[var(--primary-strong)] disabled:opacity-60">
+        <button disabled={pending} className="h-11 w-full rounded-[var(--radius-md)] bg-[var(--primary)] text-sm font-semibold text-white shadow-[0_10px_24px_rgba(91,97,230,.18)] hover:bg-[var(--primary-strong)] disabled:opacity-60">
           {pending ? "Creating account..." : "Create account"}
         </button>
       </form>

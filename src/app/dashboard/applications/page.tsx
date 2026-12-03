@@ -47,10 +47,10 @@ export default async function ApplicationsPage({
         </Link>
       </div>
 
-      <div className="mt-6 flex gap-2">
+      <div className="mt-6 flex gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1.5 w-fit">
         <Link
           href="/dashboard/applications"
-          className={`rounded-lg px-3 py-2 text-xs font-semibold ${
+          className={`rounded-[var(--radius-sm)] px-3 py-2 text-xs font-semibold ${
             !showArchived
               ? "bg-[var(--primary)] text-white"
               : "border border-[var(--border)]"
@@ -60,7 +60,7 @@ export default async function ApplicationsPage({
         </Link>
         <Link
           href="/dashboard/applications?view=archived"
-          className={`rounded-lg px-3 py-2 text-xs font-semibold ${
+          className={`rounded-[var(--radius-sm)] px-3 py-2 text-xs font-semibold ${
             showArchived
               ? "bg-[var(--primary)] text-white"
               : "border border-[var(--border)]"
@@ -70,7 +70,7 @@ export default async function ApplicationsPage({
         </Link>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+      <div className="mt-4 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)]">
         {!applications?.length && (
           <p className="p-6 text-sm text-[var(--muted)]">
             No {showArchived ? "archived " : ""}applications yet.
@@ -97,7 +97,7 @@ export default async function ApplicationsPage({
                 <select
                   name="status"
                   defaultValue={application.status}
-                  className="h-9 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs"
+                  className="h-9 w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 text-xs"
                   aria-label={`Status for ${application.job_title}`}
                 >
                   {[
@@ -114,7 +114,7 @@ export default async function ApplicationsPage({
                     </option>
                   ))}
                 </select>
-                <button className="mt-2 h-8 rounded-lg border border-[var(--border)] px-3 text-xs font-semibold">
+                <button className="mt-2 h-8 rounded-[var(--radius-sm)] border border-[var(--border)] px-3 text-xs font-semibold hover:bg-[var(--surface-muted)]">
                   Update
                 </button>
               </form>

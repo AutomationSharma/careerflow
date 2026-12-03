@@ -25,16 +25,31 @@ import { useEffect, useState } from "react";
 import { Logo } from "@/components/logo";
 import { logoutAction } from "@/app/auth/actions";
 
-const navItems = [
-  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Applications", href: "/dashboard/applications", icon: BriefcaseBusiness },
-  { label: "Kanban board", href: "/dashboard/board", icon: Kanban },
-  { label: "Calendar", href: "/dashboard/calendar", icon: CalendarDays },
-  { label: "Companies", href: "/dashboard/companies", icon: Building2 },
-  { label: "Interviews", href: "/dashboard/interviews", icon: ClipboardCheck },
-  { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
-  { label: "Resumes", href: "/dashboard/resumes", icon: FileText },
-  { label: "Tasks", href: "/dashboard/tasks", icon: ListTodo },
+const navGroups = [
+  {
+    label: "WORKSPACE",
+    items: [
+      { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+      { label: "Applications", href: "/dashboard/applications", icon: BriefcaseBusiness },
+      { label: "Kanban board", href: "/dashboard/board", icon: Kanban },
+    ],
+  },
+  {
+    label: "PLANNING",
+    items: [
+      { label: "Calendar", href: "/dashboard/calendar", icon: CalendarDays },
+      { label: "Companies", href: "/dashboard/companies", icon: Building2 },
+      { label: "Interviews", href: "/dashboard/interviews", icon: ClipboardCheck },
+    ],
+  },
+  {
+    label: "INSIGHTS",
+    items: [
+      { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
+      { label: "Resumes", href: "/dashboard/resumes", icon: FileText },
+      { label: "Tasks", href: "/dashboard/tasks", icon: ListTodo },
+    ],
+  },
 ];
 
 export function AppShell({
@@ -69,7 +84,7 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="app-shell min-h-screen bg-[var(--background)]">
       {mobileOpen && (
         <button
           type="button"
@@ -80,12 +95,12 @@ export function AppShell({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-white/5 bg-[var(--sidebar)] text-white transition-[width,transform] duration-200 ${
-          collapsed ? "lg:w-[76px]" : "lg:w-[232px]"
+        className={`app-shell-sidebar fixed inset-y-0 left-0 z-50 flex flex-col border-r border-white/5 bg-[var(--sidebar)] text-white transition-[width,transform] duration-200 ${
+          collapsed ? "lg:w-[76px]" : "lg:w-[256px]"
         } ${mobileOpen ? "translate-x-0 w-[280px]" : "-translate-x-full w-[280px]"} lg:translate-x-0`}
       >
-        <div className="flex h-16 items-center justify-between px-5">
-          <Logo compact={collapsed} />
+        <div className="flex h-18 items-center justify-between px-5">
+            <Logo compact={collapsed} />
           <button
             type="button"
             aria-label="Close menu"
@@ -96,29 +111,36 @@ export function AppShell({
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 px-3 py-3">
-          {navItems.map((item) => {
-            const active =
-              pathname === item.href ||
-              (item.href !== "/dashboard" && pathname.startsWith(item.href));
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                title={collapsed ? item.label : undefined}
-                onClick={() => setMobileOpen(false)}
-                className={`flex h-10 items-center gap-3 rounded-lg px-3 text-sm ${
-                  active
-                    ? "bg-white/[0.11] font-medium text-white"
-                    : "text-white/58 hover:bg-white/[0.07] hover:text-white"
-                } ${collapsed ? "lg:justify-center lg:px-0" : ""}`}
-              >
-                <Icon size={17} strokeWidth={active ? 2.2 : 1.8} />
-                <span className={collapsed ? "lg:hidden" : ""}>{item.label}</span>
-              </Link>
-            );
-          })}
+        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5">
+          {navGroups.map((group) => (
+            <div key={group.label}>
+              {!collapsed && <p className="mb-2 px-3 text-[9px] font-semibold tracking-[.18em] text-white/35">{group.label}</p>}
+              <div className="space-y-1">
+                {group.items.map((item) => {
+                  const active =
+                    pathname === item.href ||
+                    (item.href !== "/dashboard" && pathname.startsWith(item.href));
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      title={collapsed ? item.label : undefined}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex h-10.5 items-center gap-3 rounded-[11px] px-3 text-[13px] ${
+                        active
+                          ? "bg-[linear-gradient(100deg,rgba(126,108,239,.28),rgba(126,108,239,.1))] font-semibold text-white shadow-[inset_2px_0_0_#a99cff]"
+                          : "text-white/60 hover:bg-white/[0.07] hover:text-white"
+                      } ${collapsed ? "lg:justify-center lg:px-0" : ""}`}
+                    >
+                      <Icon size={16} strokeWidth={active ? 2.1 : 1.8} />
+                      <span className={collapsed ? "lg:hidden" : ""}>{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
 
         <div className="border-t border-white/[0.07] p-3">
@@ -169,8 +191,8 @@ export function AppShell({
         </button>
       </aside>
 
-      <div className={`transition-[padding] ${collapsed ? "lg:pl-[76px]" : "lg:pl-[232px]"}`}>
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[var(--border)] bg-[var(--surface)]/95 px-4 backdrop-blur sm:px-6">
+      <div className={`transition-[padding] ${collapsed ? "lg:pl-[76px]" : "lg:pl-[256px]"}`}>
+        <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-[var(--border)] bg-[var(--surface)]/95 px-4 shadow-[0_1px_8px_rgba(24,22,47,.03)] backdrop-blur-xl sm:px-7">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -183,7 +205,7 @@ export function AppShell({
             <Link
               href="/dashboard/applications"
               aria-label="Search"
-              className="hidden h-9 w-64 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-sm text-[var(--muted)] sm:flex"
+              className="hidden h-10 w-72 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--muted)] hover:border-[var(--primary)] sm:flex"
             >
               <Search size={15} />
               <span>Search anything...</span>
@@ -208,7 +230,7 @@ export function AppShell({
             </Link>
           </div>
         </header>
-        <main>{children}</main>
+        <main className="app-content">{children}</main>
       </div>
     </div>
   );
