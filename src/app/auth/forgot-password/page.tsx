@@ -19,7 +19,7 @@ export default function ForgotPasswordPage() {
           <input name="email" type="email" autoComplete="email" className="h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm outline-none focus:border-[var(--primary)]" />
           {state.fieldErrors?.email?.map((error) => <span key={error} className="mt-1 block text-xs text-red-600">{error}</span>)}
         </label>
-        <button disabled={pending} className="h-11 w-full rounded-lg bg-[var(--primary)] text-sm font-semibold text-white disabled:opacity-60">{pending ? "Sending..." : "Send reset link"}</button>
+        <button disabled={pending} className="h-11 w-full rounded-[var(--radius-md)] bg-[var(--primary)] text-sm font-semibold text-white shadow-[0_10px_24px_rgba(91,97,230,.18)] disabled:opacity-60">{pending ? "Sending..." : "Send reset link"}</button>
       </form>
     </div>
   );

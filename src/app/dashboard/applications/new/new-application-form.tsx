@@ -60,7 +60,7 @@ export function NewApplicationForm({ companies }: { companies: CompanyOption[] }
           {state.error}
         </p>
       )}
-      <form action={action} className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+      <form action={action} className="mt-6 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1.5 block text-xs font-semibold">Link to company record (optional)</span>
@@ -134,7 +134,7 @@ export function NewApplicationForm({ companies }: { companies: CompanyOption[] }
           <textarea name="notes" rows={5} className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm" />
         </label>
         <div className="mt-6 border-t border-[var(--border)] pt-5">
-          <button disabled={pending} className="h-10 rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-white disabled:opacity-60">
+          <button disabled={pending} className="h-10 rounded-[var(--radius-md)] bg-[var(--primary)] px-4 text-sm font-semibold text-white shadow-[0_8px_18px_rgba(91,97,230,.18)] disabled:opacity-60">
             {pending ? "Saving..." : "Save application"}
           </button>
         </div>

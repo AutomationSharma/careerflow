@@ -163,7 +163,7 @@ export default async function DashboardPage() {
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
-            <article key={stat.label} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+            <article key={stat.label} className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-sm)]">
               <div className="flex items-start justify-between">
                 <div className={`grid size-9 place-items-center rounded-lg ${stat.tone}`}><Icon size={17} /></div>
                 <ArrowUpRight size={14} className="text-[var(--muted)]" />
@@ -177,7 +177,7 @@ export default async function DashboardPage() {
       </section>
 
       <section className="mt-4 grid gap-4 xl:grid-cols-[1.35fr_.65fr]">
-        <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <article className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold">Application activity</h2>
@@ -200,7 +200,7 @@ export default async function DashboardPage() {
           </div>
         </article>
 
-        <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <article className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
           <h2 className="text-sm font-semibold">Upcoming interviews</h2>
           <div className="mt-4 space-y-3">
             {interviewEvents.length === 0 && (
@@ -233,7 +233,7 @@ export default async function DashboardPage() {
       </section>
 
       <section className="mt-4 grid gap-4 lg:grid-cols-2">
-        <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <article className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold">Upcoming follow-ups</h2>
             <button type="button" className="text-xs font-semibold text-[var(--primary)]">View all</button>
@@ -254,7 +254,7 @@ export default async function DashboardPage() {
             ))}
           </div>
         </article>
-        <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <article className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
           <div className="flex items-center justify-between"><h2 className="text-sm font-semibold">Recent applications</h2><Users size={16} className="text-[var(--muted)]" /></div>
           <div className="mt-4 divide-y divide-[var(--border)]">
             {recentApplications.length === 0 && (

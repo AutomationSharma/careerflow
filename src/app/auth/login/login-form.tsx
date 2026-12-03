@@ -13,7 +13,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
   return (
     <>
       {state.error && (
-        <p role="alert" className="mt-5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 px-3 py-3 text-sm text-red-700">
           {state.error}
         </p>
       )}
@@ -24,7 +24,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
         <div className="flex justify-end">
           <Link href="/auth/forgot-password" className="text-xs font-semibold text-[var(--primary)]">Forgot password?</Link>
         </div>
-        <button disabled={pending} className="h-11 w-full rounded-lg bg-[var(--primary)] text-sm font-semibold text-white hover:bg-[var(--primary-strong)] disabled:opacity-60">
+        <button disabled={pending} className="h-11 w-full rounded-[var(--radius-md)] bg-[var(--primary)] text-sm font-semibold text-white shadow-[0_10px_24px_rgba(91,97,230,.18)] hover:bg-[var(--primary-strong)] disabled:opacity-60">
           {pending ? "Signing in..." : "Sign in"}
         </button>
       </form>

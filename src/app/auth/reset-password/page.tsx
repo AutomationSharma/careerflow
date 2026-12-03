@@ -21,7 +21,7 @@ export default function ResetPasswordPage() {
             {state.fieldErrors?.[name]?.map((error) => <span key={error} className="mt-1 block text-xs text-red-600">{error}</span>)}
           </label>
         ))}
-        <button disabled={pending} className="h-11 w-full rounded-lg bg-[var(--primary)] text-sm font-semibold text-white disabled:opacity-60">{pending ? "Updating..." : "Update password"}</button>
+        <button disabled={pending} className="h-11 w-full rounded-[var(--radius-md)] bg-[var(--primary)] text-sm font-semibold text-white shadow-[0_10px_24px_rgba(91,97,230,.18)] disabled:opacity-60">{pending ? "Updating..." : "Update password"}</button>
       </form>
     </div>
   );

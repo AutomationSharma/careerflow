@@ -69,7 +69,7 @@ export default async function AnalyticsPage() {
       </header>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => (
-          <div key={card.label} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div key={card.label} className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
             <p className="text-sm text-[var(--muted)]">{card.label}</p>
             <p className="mt-3 text-3xl font-semibold">{card.value}</p>
             <p className="mt-2 text-xs text-[var(--muted)]">{card.detail}</p>

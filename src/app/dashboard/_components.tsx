@@ -31,10 +31,10 @@ export function Notice({
   return (
     <p
       role={error ? "alert" : "status"}
-      className={`mt-4 rounded-lg border px-4 py-3 text-sm ${
+      className={`mt-4 flex items-center rounded-xl border px-4 py-3 text-sm ${
         error
-          ? "border-red-300 bg-red-50 text-red-800"
-          : "border-emerald-300 bg-emerald-50 text-emerald-800"
+          ? "border-red-200 bg-red-50 text-red-800 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300"
+          : "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300"
       }`}
     >
       {message}
@@ -132,7 +132,7 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+    <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
       <div className="mb-4">
         <h2 className="font-semibold">{title}</h2>
         {description && <p className="mt-1 text-sm text-[var(--muted)]">{description}</p>}
@@ -145,6 +145,6 @@ export function Panel({
 export const inputGridClass =
   "grid gap-4 sm:grid-cols-2";
 export const primaryButtonClass =
-  "h-10 rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-white";
+  "inline-flex h-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--primary)] px-4 text-sm font-semibold text-white shadow-[0_8px_18px_rgba(91,97,230,.18)] hover:bg-[var(--primary-strong)] disabled:cursor-not-allowed disabled:opacity-60";
 export const secondaryButtonClass =
-  "h-9 rounded-lg border border-[var(--border)] px-3 text-xs font-semibold";
+  "inline-flex h-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold hover:border-[color-mix(in_srgb,var(--primary)_35%,var(--border))] hover:bg-[var(--surface-muted)]";
